@@ -1,0 +1,40 @@
+@model StroiKontrolWeb.Models.ChecklistItem
+@{
+    ViewData["Title"] = "Редактировать позицию чек-листа";
+}
+
+<h3 class="mb-3">Редактировать выполненную работу №@Model.Id</h3>
+
+<form asp-action="Edit" method="post" style="max-width: 520px;">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Объект ремонта (в работе)</label>
+        <select asp-for="RepairObjectId" asp-items="ViewBag.RepairObjects" class="form-select"></select>
+        <span asp-validation-for="RepairObjectId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Услуга из каталога</label>
+        <select asp-for="ServiceId" asp-items="ViewBag.Services" class="form-select"></select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Фактический объем</label>
+        <input asp-for="ActualVolume" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="ActualVolume" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsCompleted" class="form-check-input" />
+        <label asp-for="IsCompleted" class="form-check-label">Работа выполнена</label>
+    </div>
+
+    <button type="submit" class="btn text-white" style="background-color:#7a5a87;">Сохранить изменения</button>
+    <a asp-action="Index" asp-route-objectId="@Model.RepairObjectId" class="btn btn-outline-secondary">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

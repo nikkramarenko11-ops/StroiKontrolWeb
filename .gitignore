@@ -1,0 +1,17 @@
+## Результаты сборки .NET
+bin/
+obj/
+out/
+publish/
+
+## Файлы VS Code и Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+
+## Локальные конфигурации
+appsettings.Development.json
+
+## Логи
+*.log

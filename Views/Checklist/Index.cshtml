@@ -1,0 +1,88 @@
+@model IEnumerable<StroiKontrolWeb.Models.ChecklistItem>
+@{
+    ViewData["Title"] = "СтройКонтроль — Чек-лист работ";
+    var objects = ViewBag.Objects as List<StroiKontrolWeb.Models.RepairObject> ?? new();
+    int? selectedId = ViewBag.SelectedObjectId;
+    decimal totalCost = ViewBag.TotalCost ?? 0m;
+}
+
+<div class="p-3 mb-3 rounded text-white" style="background-color:#7a5a87;">
+    <h3 class="mb-1">СтройКонтроль — Учет выполненных работ</h3>
+    <small>Отображаются только активные объекты в статусе «В работе»</small>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+    <a asp-action="Index" class="btn @(selectedId == null ? "btn-dark" : "btn-outline-dark") btn-sm">
+        Все активные объекты
+    </a>
+    @foreach (var obj in objects)
+    {
+        <a asp-action="Index" asp-route-objectId="@obj.Id"
+           class="btn @(selectedId == obj.Id ? "btn-dark" : "btn-outline-secondary") btn-sm">
+            @obj.Address (дог. @obj.ContractNumber)
+        </a>
+    }
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Позиции чек-листа (@Model.Count())</h5>
+    <div class="d-flex gap-2">
+        <a asp-action="ExportToExcel" asp-route-objectId="@selectedId" class="btn btn-success">
+            📊 Скачать отчет в Excel (.xlsx)
+        </a>
+        <a asp-action="Create" asp-route-objectId="@selectedId" class="btn text-white" style="background-color:#7a5a87;">
+            + Добавить выполненную работу
+        </a>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Объект</th>
+            <th>Прораб</th>
+            <th>Услуга из каталога</th>
+            <th>Тариф</th>
+            <th>Объем</th>
+            <th>Выполнено</th>
+            <th>Стоимость</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RepairObject?.Address<br /><small class="text-muted">Дог. @item.RepairObject?.ContractNumber</small></td>
+                <td>@item.RepairObject?.Employee?.FullName</td>
+                <td>@item.Service?.Name</td>
+                <td>@item.Service?.BasePrice.ToString("N2") ₽ / @item.Service?.Unit</td>
+                <td>@item.ActualVolume.ToString("N2") @item.Service?.Unit</td>
+                <td>@(item.IsCompleted ? "Да" : "Нет")</td>
+                <td><strong>@item.Cost.ToString("N2") ₽</strong></td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Просмотр</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Изменить</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('Удалить позицию из чек-листа?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-secondary">
+            <td colspan="6" class="text-end"><strong>Итоговая сумма выполненных работ:</strong></td>
+            <td colspan="2"><strong>@totalCost.ToString("N2") ₽</strong></td>
+        </tr>
+    </tfoot>
+</table>

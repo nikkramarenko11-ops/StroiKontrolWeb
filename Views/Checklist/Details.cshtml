@@ -1,0 +1,25 @@
+@model StroiKontrolWeb.Models.ChecklistItem
+@{
+    ViewData["Title"] = "Просмотр позиции чек-листа";
+}
+
+<h3 class="mb-3">Карточка выполненной работы №@Model.Id</h3>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <p><strong>Объект ремонта:</strong> @Model.RepairObject?.Address (Дог. № @Model.RepairObject?.ContractNumber)</p>
+        <p><strong>Статус объекта:</strong> <span class="badge bg-success">@Model.RepairObject?.Status</span></p>
+        <p><strong>Ответственный прораб:</strong> @Model.RepairObject?.Employee?.FullName (@Model.RepairObject?.Employee?.Phone)</p>
+        <hr />
+        <p><strong>Услуга из каталога:</strong> @Model.Service?.Name</p>
+        <p><strong>Фиксированный тариф:</strong> @Model.Service?.BasePrice.ToString("N2") ₽ / @Model.Service?.Unit</p>
+        <p><strong>Фактический объем:</strong> @Model.ActualVolume.ToString("N2") @Model.Service?.Unit</p>
+        <p><strong>Отметка выполнения:</strong> @(Model.IsCompleted ? "Выполнено" : "Не выполнено")</p>
+        <h5 class="mt-3">Рассчитанная стоимость: @Model.Cost.ToString("N2") ₽</h5>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Изменить</a>
+    <a asp-action="Index" asp-route-objectId="@Model.RepairObjectId" class="btn btn-secondary">← Назад к списку</a>
+</div>
