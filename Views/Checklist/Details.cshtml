@@ -23,3 +23,11 @@
     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Изменить</a>
     <a asp-action="Index" asp-route-objectId="@Model.RepairObjectId" class="btn btn-secondary">← Назад к списку</a>
 </div>
+
+<div class="mt-3 d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Изменить</a>
+    <a asp-action="ExportActKS2" asp-route-objectId="@Model.RepairObjectId" class="btn btn-success">
+        📄 Скачать Акт КС-2 по этому объекту
+    </a>
+    <a asp-action="Index" asp-route-objectId="@Model.RepairObjectId" class="btn btn-secondary">← Назад к списку</a>
+</div>

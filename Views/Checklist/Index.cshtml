@@ -35,9 +35,16 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="mb-0">Позиции чек-листа (@Model.Count())</h5>
     <div class="d-flex gap-2">
-        <a asp-action="ExportToExcel" asp-route-objectId="@selectedId" class="btn btn-success">
-            📊 Скачать отчет в Excel (.xlsx)
-        </a>
+        <div class="dropdown">
+            <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                📊 Экспорт в Excel (.xlsx)
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" asp-action="ExportServicesCatalog">1. Прейскурант услуг (простой)</a></li>
+                <li><a class="dropdown-item" asp-action="ExportActKS2" asp-route-objectId="@selectedId">2. Акт выполненных работ КС-2 (сложный)</a></li>
+                <li><a class="dropdown-item" asp-action="ExportObjectsSummary">3. Журнал объектов КС-6а (сложный)</a></li>
+            </ul>
+        </div>
         <a asp-action="Create" asp-route-objectId="@selectedId" class="btn text-white" style="background-color:#7a5a87;">
             + Добавить выполненную работу
         </a>
